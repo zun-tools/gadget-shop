@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ガジェット店</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #223; }
+  label { display: block; margin: 16px 0; }
+  select, input { font: inherit; padding: 8px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 24px; font-size: 1.2rem; }
+  dd { margin: 0; text-align: right; }
+  .total { font-size: 1.8rem; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>ガジェット店</h1>
+<p>練習用の架空のお店です。実際には買えません。</p>
+<label>商品 <select id="product"></select></label>
+<p id="note"></p>
+<label>クーポン（円） <input id="coupon" type="number" min="0" step="100" value="0"></label>
+<dl>
+  <dt>小計</dt><dd id="subtotal"></dd>
+  <dt>クーポン</dt><dd id="discount"></dd>
+  <dt>送料</dt><dd id="shipping"></dd>
+  <dt class="total">合計</dt><dd class="total" id="total"></dd>
+</dl>
+<p id="message"></p>
+<script type="module">
+import { summarize } from "./src/cart.js";
+import { products } from "./src/products.js";
+
+const $ = (id) => document.getElementById(id);
+const yen = (n) => `${n.toLocaleString("ja-JP")}円`;
+$("product").append(...products.map((p) => new Option(`${p.name} ${yen(p.price)}`, p.id)));
+$("product").value = "stand";
+
+function show() {
+  const product = products.find((p) => p.id === $("product").value);
+  const result = summarize([{ price: product.price, quantity: 1 }], Number($("coupon").value));
+  $("note").textContent = product.note;
+  $("subtotal").textContent = yen(result.subtotal);
+  $("discount").textContent = `-${yen(result.coupon)}`;
+  $("shipping").textContent = yen(result.shipping);
+  $("total").textContent = yen(result.total);
+  $("message").textContent = result.message ?? "";
+}
+$("product").addEventListener("change", show);
+$("coupon").addEventListener("input", show);
+show();
+</script>
+</body>
+</html>
