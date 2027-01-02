@@ -37,7 +37,11 @@ jobs:
         env:
           CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: '1' # 途中で終わらず、最後まで読ませる
         with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # 鍵は預けず、動くたびに短い証明で認証する（下の ID は鍵ではない）
+          anthropic_federation_rule_id: fdrl_01Vvmck9VMEcDenQtQVC9SR8
+          anthropic_organization_id: b195c6f8-8697-416c-a13e-e519ed020ba3
+          anthropic_service_account_id: svac_012GM46aNYF2qMsdZMosmqy9
+          anthropic_workspace_id: wrkspc_016SrxLhyTbUdW3uMPgcZSjQ
           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
           plugins: 'code-review@claude-code-plugins'
           prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'
