@@ -10,5 +10,7 @@ export function summarize(items, coupon = 0) {
   const subtotal = itemsTotal(items);
   const discounted = Math.max(0, subtotal - coupon);
   const shipping = discounted >= FREE_SHIPPING_FROM ? 0 : SHIPPING_FEE;
-  return { subtotal, coupon, shipping, total: discounted + shipping };
+  const remaining = Math.max(0, FREE_SHIPPING_FROM - discounted);
+  const message = remaining === 0 ? "送料無料です" : `あと${remaining}円で送料無料`;
+  return { subtotal, coupon, shipping, message, total: discounted + shipping };
 }
