@@ -22,3 +22,21 @@ test("クーポンが商品代より大きいときは送料だけ", () => {
   // 1200円 - 2000円 は0円にとまる。送料500円だけ払う
   assert.equal(summarize([{ price: 1200, quantity: 1 }], 2000).total, 500);
 });
+
+test("クーポンを引いても5000円未満なら送料を足す", () => {
+  // 3000円 - 1000円 = 2000円。送料500円を足して2500円
+  const result = summarize([{ price: 3000, quantity: 1 }], 1000);
+  assert.equal(result.total, 2500);
+  assert.equal(result.message, "あと3000円で送料無料");
+});
+
+test("合計がマイナスにならない", () => {
+  // 500円 - 1000円 は0円にとまる。送料500円だけ払う
+  assert.equal(summarize([{ price: 500, quantity: 1 }], 1000).total, 500);
+});
+
+test("クーポンを引いて5000円ちょうどなら送料無料", () => {
+  const result = summarize([{ price: 5500, quantity: 1 }], 500);
+  assert.equal(result.total, 5000);
+  assert.equal(result.message, "送料無料です");
+});
