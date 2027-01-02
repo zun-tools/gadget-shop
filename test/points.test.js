@@ -13,3 +13,7 @@ test("商品代より多くは使えない", () => {
 test("マイナスのポイントは使えない", () => {
   assert.equal(usablePoints(-100, 3000, 300), 0);
 });
+
+test("使わないときは0ポイント", () => {
+  assert.equal(usablePoints(0, 3000, 300), 0);
+});
