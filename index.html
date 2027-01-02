@@ -19,9 +19,11 @@
 <label>商品 <select id="product"></select></label>
 <p id="note"></p>
 <label>クーポン（円） <input id="coupon" type="number" min="0" step="100" value="0"></label>
+<label>ポイント（300まで） <input id="points" type="number" min="0" max="300" step="100" value="0"></label>
 <dl>
   <dt>小計</dt><dd id="subtotal"></dd>
   <dt>クーポン</dt><dd id="discount"></dd>
+  <dt>ポイント</dt><dd id="used-points"></dd>
   <dt>送料</dt><dd id="shipping"></dd>
   <dt class="total">合計</dt><dd class="total" id="total"></dd>
 </dl>
@@ -37,16 +39,18 @@ $("product").value = "stand";
 
 function show() {
   const product = products.find((p) => p.id === $("product").value);
-  const result = summarize([{ price: product.price, quantity: 1 }], Number($("coupon").value));
+  const result = summarize([{ price: product.price, quantity: 1 }], Number($("coupon").value), Number($("points").value));
   $("note").textContent = product.note;
   $("subtotal").textContent = yen(result.subtotal);
   $("discount").textContent = `-${yen(result.coupon)}`;
+  $("used-points").textContent = `-${yen(result.points)}`;
   $("shipping").textContent = yen(result.shipping);
   $("total").textContent = yen(result.total);
   $("message").textContent = result.message ?? "";
 }
 $("product").addEventListener("change", show);
 $("coupon").addEventListener("input", show);
+$("points").addEventListener("input", show);
 show();
 </script>
 </body>
