@@ -40,3 +40,16 @@ test("クーポンを引いて5000円ちょうどなら送料無料", () => {
   assert.equal(result.total, 5000);
   assert.equal(result.message, "送料無料です");
 });
+
+test("クーポンの後の商品代から、ポイントを引く", () => {
+  // 3000円 - クーポン500円 - 300ポイント + 送料500円
+  const result = summarize([{ price: 3000, quantity: 1 }], 500, 300);
+  assert.equal(result.points, 300);
+  assert.equal(result.total, 2700);
+});
+
+test("ポイントは送料には使えない", () => {
+  const result = summarize([{ price: 500, quantity: 1 }], 400, 300);
+  assert.equal(result.points, 100);
+  assert.equal(result.total, 500);
+});
